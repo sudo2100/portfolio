@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import iroNews from './assets/iro_news.jpg'
 import productsImage from './assets/products.png'
 import keypadImage from './assets/keypad.png'
 
+// 프로젝트 데이터
 const projects = [
   {
     title: 'AI 요약 서비스',
@@ -20,7 +22,36 @@ const projects = [
   },
 ]
 
+// 앱 컴포넌트
 function App() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  })
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData(prev => ({
+      ...prev,
+      [name]: value,
+    }))
+  }
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    // 여기에서 이메일 전송 로직을 추가할 수 있습니다
+    console.log('Form submitted:', formData)
+    setSubmitted(true)
+    // 3초 후 폼 초기화
+    setTimeout(() => {
+      setFormData({ name: '', email: '', subject: '', message: '' })
+      setSubmitted(false)
+    }, 3000)
+  }
+
   return (
     <div className="page">
       <header className="topbar">
@@ -32,6 +63,7 @@ function App() {
         </nav>
       </header>
 
+      {/* 헤더 섹션 */}
       <main>
         <section className="hero">
           <div className="hero-text">
@@ -44,6 +76,7 @@ function App() {
           </div>
         </section>
 
+        {/* 소개 섹션 */}
         <section id="about" className="section">
           <h2>About Me</h2>
           <p>
@@ -66,6 +99,7 @@ function App() {
           </p>
         </section>
 
+        {/* 프로젝트 섹션 */}
         <section id="projects" className="section">
           <h2>Projects</h2>
           <div className="card-grid">
@@ -79,10 +113,77 @@ function App() {
           </div>
         </section>
 
+        {/* 연락처 섹션 */}
         <section id="contact" className="section contact">
           <h2>Contact</h2>
-          <p>이메일: sudo2100@naver.com</p>
-          <p>GitHub: github.com/kiyongee2</p>
+          <div className="contact-container">
+            <div className="contact-info">
+              <p><strong>이메일:</strong> sudo2100@naver.com</p>
+              <p><strong>GitHub:</strong> <a href="https://github.com/kiyongee2" target="_blank" rel="noopener noreferrer">github.com/kiyongee2</a></p>
+            </div>
+
+            {submitted ? (
+              <div className="contact-success">
+                <p>✓ 메시지가 전송되었습니다!</p>
+              </div>
+            ) : (
+              <form className="contact-form" onSubmit={handleSubmit}>
+                <div className="form-group">
+                  <label htmlFor="name">이름 *</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    placeholder="이름을 입력해주세요"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="email">이메일 *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    placeholder="이메일을 입력해주세요"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="subject">제목 *</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    required
+                    placeholder="제목을 입력해주세요"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="message">메시지 *</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    placeholder="메시지를 입력해주세요"
+                    rows={5}
+                  />
+                </div>
+
+                <button type="submit" className="submit-btn">전송</button>
+              </form>
+            )}
+          </div>
         </section>
       </main>
     </div>
